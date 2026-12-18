@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium Jadeite Products. From mine to masterpiece, we control the entire value chain.">
+  <meta name="keywords" content="jade, jadeite, gemstones, luxury, craftsmanship">
+  <meta name="author" content="JadeVault">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="JadeVault">
+  <meta property="og:description" content="Premium Jadeite Products. From mine to masterpiece, we control the entire value chain.">
+  <meta property="og:type" content="website">
   <title>JadeVault</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -136,10 +147,41 @@
       padding: 32px 40px 40px;
     }
 
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     .hero-header-img {
       width: 100%;
       display: block;
       margin-bottom: 40px;
+      border-radius: 12px;
+      animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    .hero-headline {
+      animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+      min-height: 1.22em;
+    }
+
+    .hero-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.85em;
+      background: rgba(255, 255, 255, 0.6);
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .btn-explore {
+      animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
     }
 
     .hero-bottom {
@@ -155,6 +197,7 @@
       line-height: 1.22;
       color: rgba(255, 255, 255, 0.82);
       max-width: 640px;
+      min-height: 120px;
     }
 
     .hero-headline .accent {
@@ -238,6 +281,76 @@
     /* ─── MISSION ─── */
     #mission .container {
       padding: 80px 40px 96px;
+    }
+
+    .mission-cols {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .mission-text {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 455px;
+    }
+
+    .mission-image {
+      flex: 0 0 38%;
+    }
+
+    .mission-image img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+
+    /* ─── JADEITE JADE ─── */
+    #jadeite .container {
+      padding: 80px 40px 96px;
+    }
+
+    .jadeite-intro {
+      font-size: clamp(20px, 2.4vw, 34px);
+      font-weight: 200;
+      line-height: 1.3;
+      color: #FFFFFF;
+      margin-bottom: 48px;
+    }
+
+    .jadeite-full-img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .jadeite-bullets {
+      display: flex;
+      gap: 24px;
+    }
+
+    .jadeite-bullet-item {
+      flex: 1 1 0;
+      font-size: 19px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.3;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .jadeite-bullet-item::before {
+      content: '•';
+      color: var(--green);
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .jadeite-link {
+      color: #ABE3D4;
+      text-decoration: none;
     }
 
     /* ─── PROCESS ─── */
@@ -438,7 +551,7 @@
 
     /* ─── INNOVATION ─── */
     #innovation {
-      background: #011010;
+      background: #000b0b;
       padding: 100px 0 120px;
     }
 
@@ -499,7 +612,7 @@
 
     /* ─── PARTNERS ─── */
     #partners {
-      background: #000B0B;
+      background: #011010;
       padding: 100px 0 120px;
       min-height: unset;
       display: block;
@@ -600,8 +713,8 @@
 
     /* ─── CONTACT ─── */
     #contact {
-      background: #011010;
-      height: 620px;
+      background: #000b0b;
+      padding: 100px 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -610,11 +723,93 @@
 
     .contact-inner {
       padding: 40px;
+      width: 100%;
+    }
+
+    /* ─── CONTACT FORM ─── */
+    .contact-form {
+      margin-top: 48px;
+      width: 100%;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Geist', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: rgba(171, 227, 212, 0.45);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn-send {
+      display: inline-block;
+      background: var(--green);
+      color: #000;
+      padding: 12px 36px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-send:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    .btn-send:disabled {
+      cursor: default;
+      opacity: 0.65;
+    }
+
+    .form-success {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .form-success.visible {
+      opacity: 1;
     }
 
     /* ─── FOOTER ─── */
     .site-footer {
-      background: #011010;
+      background: #000b0b;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
       z-index: 201;
@@ -813,6 +1008,12 @@
 
       /* Mission */
       #mission { min-height: unset; }
+      .mission-cols { flex-direction: column; gap: 36px; }
+
+      /* Jadeite Jade */
+      .jadeite-bullets { flex-direction: column; gap: 10px; }
+      .jadeite-bullet-item { font-size: 17px; }
+      .mission-image { flex: unset; width: 100%; }
 
       .container {
         padding-left: 20px !important;
@@ -883,6 +1084,7 @@
       #innovation { padding-top: 60px; }
       .innovation-headline { font-size: 24px; }
       .innovation-grid { grid-template-columns: 1fr; }
+      .innovation-hide-mobile { display: none; }
 
       /* Partners */
       #partners { padding-top: 60px; }
@@ -936,8 +1138,77 @@
     }
 
     @media (max-width: 480px) {
-      .hero-headline { font-size: 26px; }
+      .hero-headline { font-size: 35px; }
       .section-headline { font-size: 24px; }
+    }
+
+    /* ─── COOKIE BANNER ─── */
+    .cookie-banner {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0d2020;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      align-items: center;
+      gap: 20px;
+      z-index: 9999;
+      max-width: 580px;
+      width: calc(100% - 40px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .cookie-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .cookie-text a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Geist', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    .cookie-btn:hover { opacity: 0.85; }
+
+    .cookie-btn--decline {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .cookie-btn--accept {
+      background: var(--green);
+      color: #000;
+    }
+
+    @media (max-width: 600px) {
+      .cookie-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
     }
   </style>
 </head>
@@ -956,6 +1227,7 @@
       </div>
       <ul class="nav-links" id="navLinks">
         <li data-section="mission"><a href="#mission">Mission</a></li>
+        <li data-section="jadeite"><a href="#jadeite">What is Jade?</a></li>
         <li data-section="process"><a href="#process">Process</a></li>
         <li data-section="innovation"><a href="#innovation">Innovation</a></li>
         <li data-section="partners"><a href="#partners">Partners</a></li>
@@ -971,6 +1243,7 @@
   <!-- Mobile nav drawer -->
   <div class="mobile-nav-drawer" id="mobileDrawer">
     <a href="#mission"    onclick="closeDrawer()">Mission</a>
+    <a href="#jadeite"   onclick="closeDrawer()">What is Jade?</a>
     <a href="#process"    onclick="closeDrawer()">Process</a>
     <a href="#innovation" onclick="closeDrawer()">Innovation</a>
     <a href="#partners"   onclick="closeDrawer()">Partners</a>
@@ -983,12 +1256,13 @@
     <!-- HERO -->
     <section id="hero">
       <div class="container hero-inner">
-        <img src="images/header-images.png" alt="Jadeite products" class="hero-header-img">
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/jadeite-table-mobile.jpg">
+          <img src="images/jadeite-table-header.jpg" alt="Jadeite products" class="hero-header-img">
+        </picture>
 
         <div class="hero-bottom">
-          <h1 class="hero-headline">
-            From mine to masterpiece, we control the <span class="accent">entire value chain.</span>
-          </h1>
+          <h1 class="hero-headline" aria-label="From mine to masterpiece, we control the entire value chain."></h1>
           <a href="#mission" class="btn-explore">Explore</a>
         </div>
       </div>
@@ -997,15 +1271,40 @@
     <!-- MISSION -->
     <section id="mission">
       <div class="container">
-        <div class="section-label">
-          <span class="section-num">1</span>
-          <span class="section-rule"></span>
-          <span class="section-name">Mission</span>
+        <div class="mission-cols">
+          <div class="mission-text">
+            <div class="section-label">
+              <span class="section-num">1</span>
+              <span class="section-rule"></span>
+              <span class="section-name">Mission</span>
+            </div>
+            <p class="section-headline">
+              <span class="text-white">We are rewriting the rules in the $16 Billion jade market.</span><br>
+              <span class="text-dim">Our mission is to source, transport, manufacture &amp; sell <span class="accent">23 Million KG</span> of Jade.</span>
+            </p>
+          </div>
+          <div class="mission-image">
+            <img src="images/jadeite-cup.png" alt="Jadeite cup">
+          </div>
         </div>
-        <p class="section-headline">
-          <span class="text-white">We are rewriting the rules in the $16 Billion jade market.</span><br>
-          <span class="text-dim">Our mission is to source, transport, manufacture &amp; sell <span class="accent">23 Million KG</span> of Jade.</span>
-        </p>
+      </div>
+    </section>
+
+    <!-- JADEITE JADE -->
+    <section id="jadeite">
+      <div class="container">
+        <div class="section-label">
+          <span class="section-num">2</span>
+          <span class="section-rule"></span>
+          <span class="section-name">Jadeite Jade: The Chinese Gemstone</span>
+        </div>
+        <p class="jadeite-intro">Revered in China for over 6,000 years, jadeite is one of the world's most culturally significant and valuable natural materials.</p>
+        <img src="images/jadeite-jade.jpg" alt="Jadeite jade" class="jadeite-full-img">
+        <div class="jadeite-bullets">
+          <div class="jadeite-bullet-item">Chinese Annual Market: <a href="https://jadevault.com/docs/China-Jadeite-Industry-Development-Whitepaper.pdf" class="jadeite-link" target="_blank" rel="noopener noreferrer">&pound;12.5+ Billion</a></div>
+          <div class="jadeite-bullet-item">Status as a <a href="https://jadevault.com/docs/Financial-Times-Jadeite-Store-of-Value.pdf" class="jadeite-link" target="_blank" rel="noopener noreferrer">Store-of-Value Asset</a> in China</div>
+          <div class="jadeite-bullet-item">Severe Impending Supply Crunch</div>
+        </div>
       </div>
     </section>
 
@@ -1014,7 +1313,7 @@
       <div class="container">
         <div class="process-header">
           <div class="section-label-v">
-            <span class="section-num">2</span>
+            <span class="section-num">3</span>
             <span class="section-rule-v"></span>
             <span class="section-name">Process</span>
           </div>
@@ -1057,7 +1356,7 @@
               </div>
               <div class="process-item">
                 <div class="process-item-img">
-                  <img src="images/Jade-Vault-Jadeite-Sales.jpg" alt="Sell">
+                  <img src="images/Jadeite-Sales.jpg" alt="Sell">
                 </div>
                 <span class="process-roman">iv.</span>
                 <h3 class="process-step-title">Sell</h3>
@@ -1069,7 +1368,7 @@
                 <img class="process-img active" src="images/Jade-Vault-Jadeite-Purchase.jpg" alt="Purchase">
                 <img class="process-img" src="images/Jade-Vault-Jadeite-Transport.jpg" alt="Transport">
                 <img class="process-img" src="images/Jade-Vault-Jadeite-Cutting-and-Manufacturing.jpg" alt="Manufacture">
-                <img class="process-img" src="images/Jade-Vault-Jadeite-Sales.jpg" alt="Sell">
+                <img class="process-img" src="images/Jadeite-Sales.jpg" alt="Sell">
               </div>
             </div>
           </div>
@@ -1081,7 +1380,7 @@
     <section id="traction">
       <div class="traction-content container">
         <div class="section-label">
-          <span class="section-num">3</span>
+          <span class="section-num">4</span>
           <span class="section-rule"></span>
           <span class="section-name">Traction</span>
         </div>
@@ -1113,7 +1412,7 @@
     <section id="innovation">
       <div class="container">
         <div class="section-label">
-          <span class="section-num">3</span>
+          <span class="section-num">5</span>
           <span class="section-rule"></span>
           <span class="section-name">Innovation</span>
         </div>
@@ -1122,7 +1421,7 @@
         </h2>
         <p class="innovation-body">By creating entirely new product categories, we are leveraging our uniquely large boulders with revolutionary manufacturing methods to create pieces never before possible.</p>
         <div class="innovation-grid">
-          <div class="innovation-img-wrap">
+          <div class="innovation-img-wrap innovation-hide-mobile">
             <img src="images/jadeite-table.jpg" alt="Jadeite table">
             <span class="innovation-img-label">Table</span>
           </div>
@@ -1135,6 +1434,20 @@
             <span class="innovation-img-label">Ceremonial Tea Set</span>
           </div>
         </div>
+        <div class="innovation-grid">
+          <div class="innovation-img-wrap">
+            <img src="images/Jade-Vault-lamp.jpg" alt="Jadeite lamp">
+            <span class="innovation-img-label">Lamp</span>
+          </div>
+          <div class="innovation-img-wrap">
+            <img src="images/Jade-Vault-case.jpg" alt="Jadeite phone case">
+            <span class="innovation-img-label">Phone Case</span>
+          </div>
+          <div class="innovation-img-wrap">
+            <img src="images/Jade-Vault-urn.jpg" alt="Jadeite urn">
+            <span class="innovation-img-label">Urn</span>
+          </div>
+        </div>
         <p class="innovation-caption">Examples from our latest prototypes</p>
       </div>
     </section>
@@ -1142,7 +1455,7 @@
     <section id="partners">
       <div class="container">
         <div class="section-label-v" style="margin-bottom: 48px;">
-          <span class="section-num">4</span>
+          <span class="section-num">6</span>
           <span class="section-rule-v"></span>
           <span class="section-name">Partners</span>
         </div>
@@ -1190,6 +1503,19 @@
         <h2 class="contact-headline">Let's Talk</h2>
         <p class="contact-body">Whether you're looking to learn more about Jade Vault or explore how we can work together, we'd love to hear from you.</p>
         <a href="mailto:info@jadevault.com" class="contact-email">info@jadevault.com</a>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-field">
+            <input type="text" name="name" placeholder="Name" required autocomplete="name">
+          </div>
+          <div class="form-field">
+            <input type="email" name="email" placeholder="Email" required autocomplete="email">
+          </div>
+          <div class="form-field">
+            <textarea name="message" placeholder="Message" required></textarea>
+          </div>
+          <button type="submit" class="btn-send" id="sendBtn">SEND</button>
+          <p class="form-success" id="formSuccess">Success! We will be in touch very soon.</p>
+        </form>
       </div>
     </section>
 
@@ -1207,9 +1533,19 @@
       <div class="footer-right">
         <a href="terms.html" class="footer-link">Terms &amp; Conditions</a>
         <a href="privacy.html" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link" onclick="localStorage.removeItem('jv_cookie_consent');location.reload();return false;">Cookie Settings</a>
       </div>
     </div>
   </footer>
+
+  <!-- Cookie consent banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p class="cookie-text">We use cookies to analyse site traffic. <a href="privacy.html">Privacy Policy</a></p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn--decline" id="cookieDecline">Decline</button>
+      <button class="cookie-btn cookie-btn--accept" id="cookieAccept">Accept</button>
+    </div>
+  </div>
 
   <script>
     const navItems = document.querySelectorAll('#navLinks li');
@@ -1225,19 +1561,65 @@
       pill.style.opacity = '1';
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navItems.forEach(li => li.classList.remove('active'));
-          const match = document.querySelector(`#navLinks li[data-section="${id}"]`);
-          if (match) { match.classList.add('active'); movePill(match); }
-          else { movePill(null); }
-        }
-      });
-    }, { threshold: 0.4, rootMargin: '-5% 0px -5% 0px' });
+    const sections = document.querySelectorAll('main section[id]');
 
-    document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
+    function updateNav() {
+      var scrollY     = window.scrollY;
+      var atBottom    = (scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 60);
+      var allSections = [...sections];
+      var current     = null;
+
+      if (atBottom) {
+        // At the bottom of the page — force the last section active
+        current = allSections[allSections.length - 1];
+      } else {
+        // Find the section closest to viewport top that has a corresponding nav item
+        var minAbsTop = Infinity;
+        allSections.forEach(function (section) {
+          var hasNavItem = [...navItems].some(function (li) { return li.dataset.section === section.id; });
+          if (hasNavItem) {
+            var top = section.getBoundingClientRect().top;
+            var absTop = Math.abs(top);
+            if (absTop < minAbsTop) {
+              minAbsTop = absTop;
+              current = section;
+            }
+          }
+        });
+      }
+
+      // Walk backward from current to find the nearest section that has a nav item
+      var match = null;
+      if (current) {
+        var idx = allSections.indexOf(current);
+        for (var s = idx; s >= 0; s--) {
+          var m = [...navItems].find(function (li) { return li.dataset.section === allSections[s].id; });
+          if (m) { match = m; break; }
+        }
+        // If no nav item found walking backward (e.g. hero section has none),
+        // walk forward to find the next section that does (e.g. Mission)
+        if (!match) {
+          for (var s = idx + 1; s < allSections.length; s++) {
+            var m = [...navItems].find(function (li) { return li.dataset.section === allSections[s].id; });
+            if (m) { match = m; break; }
+          }
+        }
+      }
+
+      navItems.forEach(function (li) { li.classList.remove('active'); });
+      if (match) {
+        match.classList.add('active');
+        movePill(match);
+      } else {
+        movePill(null);
+      }
+    }
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    // Run once on load (before images), then again after all images render
+    // so early sections aren't collapsed and giving wrong offsetTop values
+    updateNav();
+    window.addEventListener('load', updateNav);
 
     // ── Process page-scroll-driven fade + image swap ──────────────────
     const processItems = document.querySelectorAll('.process-item');
@@ -1338,6 +1720,130 @@
     }
 
     document.getElementById('footerYear').textContent = '© ' + new Date().getFullYear();
+
+    // Load GA after consent — events queued in dataLayer before script arrives are replayed automatically
+    function initGA() {
+      if (window._gaReady) return;
+      window._gaReady = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-0SJRN63TLC');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0SJRN63TLC';
+      s.onload = function () {
+        var ref = localStorage.getItem('jv_ref');
+        if (ref) gtag('event', 'referral_visit', { referral_code: ref });
+      };
+      document.head.appendChild(s);
+    }
+
+    // Cookie consent
+    (function () {
+      var consent = localStorage.getItem('jv_cookie_consent');
+      var banner  = document.getElementById('cookieBanner');
+
+      if (consent === 'accepted') {
+        initGA();
+      } else if (!consent) {
+        banner.style.display = 'flex';
+        document.getElementById('cookieAccept').addEventListener('click', function () {
+          localStorage.setItem('jv_cookie_consent', 'accepted');
+          banner.style.display = 'none';
+          initGA();
+        });
+        document.getElementById('cookieDecline').addEventListener('click', function () {
+          localStorage.setItem('jv_cookie_consent', 'declined');
+          banner.style.display = 'none';
+        });
+      }
+    })();
+
+    // Capture referral code from URL and persist in localStorage
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var ref = params.get('ref');
+      if (ref) {
+        localStorage.setItem('jv_ref', ref.replace(/[^A-Za-z0-9_-]/g, '').toUpperCase());
+      }
+    })();
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form    = e.target;
+      var btn     = document.getElementById('sendBtn');
+      var success = document.getElementById('formSuccess');
+
+      var name    = form.elements['name'].value.trim();
+      var email   = form.elements['email'].value.trim();
+      var message = form.elements['message'].value.trim();
+      if (!name || !email || !message) return;
+
+      var ref = localStorage.getItem('jv_ref') || '';
+
+      btn.textContent = 'SENDING';
+      btn.disabled = true;
+
+      fetch('/send.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, message: message, ref: ref })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function () {
+          btn.textContent = 'SENT';
+          success.classList.add('visible');
+          setTimeout(function () { success.classList.remove('visible'); }, 5000);
+          if (typeof gtag === 'function') gtag('event', 'contact_form_submitted', { referral_code: ref || '(none)' });
+        })
+        .catch(function () {
+          btn.textContent = 'SEND';
+          btn.disabled = false;
+        });
+    });
+
+    // Hero headline typing effect
+    (function () {
+      var plain  = "From mine to masterpiece, we control the ";
+      var accent = "entire value chain.";
+      var total  = plain.length + accent.length;
+      var i      = 0;
+      var h1     = document.querySelector('.hero-headline');
+
+      function render(count) {
+        var html = '';
+        if (count <= plain.length) {
+          html = plain.slice(0, count);
+        } else {
+          html = plain + '<span class="accent">' + accent.slice(0, count - plain.length) + '</span>';
+        }
+        html += '<span class="hero-cursor" aria-hidden="true"></span>';
+        h1.innerHTML = html;
+      }
+
+      render(0); // start with just the cursor visible
+
+      function tick() {
+        if (i <= total) {
+          render(i);
+          i++;
+          // 38–52 ms per character — fast but readable, slight natural variance
+          setTimeout(tick, 38 + Math.random() * 14);
+        } else {
+          var cursor = h1.querySelector('.hero-cursor');
+          if (cursor) {
+            cursor.style.transition = 'opacity 0.5s';
+            cursor.style.opacity    = '0';
+            setTimeout(function () { cursor.remove(); }, 600);
+          }
+        }
+      }
+
+      // Start after the headline fade-in completes (~0.73 s) plus a small breath
+      setTimeout(tick, 820);
+    })();
   </script>
 
 </body>
